@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JharYatra | Eco-Cultural Tourism in Jharkhand</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="explore">
+  <!-- Navigation bar -->
+  <nav>
+    <h1 onclick="showPage('explore')" style="cursor:pointer">JharYatra</h1>
+    <button id="burger" class="outline" onclick="$('navbox').classList.toggle('open')">Menu</button>
+    <div id="navbox">
+      <ul id="menu">
+        <li><a onclick="showPage('explore');closeMenu()">Home</a></li>
+        <li><a onclick="go('places')">Destinations</a></li>
+        <li><a onclick="go('experiences')">Experiences</a></li>
+        <li><a onclick="go('culture')">Culture</a></li>
+        <li><a onclick="go('calendar')">Events</a></li>
+        <li><a onclick="go('gallery')">Gallery</a></li>
+        <li><a onclick="go('about')">About</a></li>
+        <li><a onclick="go('contact')">Contact</a></li>
+      </ul>
+      <div class="actions">
+        <button id="navTrips" class="hide" onclick="showPage('trips');closeMenu()">My Trips</button>
+        <button id="navAdmin" class="hide" onclick="showPage('admin');closeMenu()">Admin</button>
+        <span id="welcome"></span>
+        <button id="navLogin" class="outline" onclick="loginBox()">Login / Register</button>
+        <button id="navLogout" class="outline hide" onclick="logout()">Logout</button>
+        <button class="outline" onclick="toggleTheme()">Dark / Light</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page 1: Explore -->
+  <div id="explore">
+    <header class="hero">
+      <div class="hero-text">
+        <p class="kicker">Eco-Cultural Tourism Platform</p>
+        <h2>Discover the Hidden Beauty of Jharkhand</h2>
+        <p class="sub">Roaring waterfalls, deep sal forests, ancient temples and living tribal traditions. Travel responsibly and support the communities who keep this land alive.</p>
+        <a class="btn" onclick="go('places')">Explore Destinations</a>
+        <a class="btn ghost" onclick="go('places');$('month').focus()">Plan Your Trip</a>
+      </div>
+      <a class="scroll-down" onclick="go('stats')">Scroll<i></i></a>
+    </header>
+
+    <section class="band" id="stats">
+      <div><b id="sPlaces">0</b>Destinations</div>
+      <div><b id="sEvents">0</b>Festivals</div>
+      <div><b id="sReviews">0</b>Reviews</div>
+      <div><b>24</b>Districts</div>
+    </section>
+
+    <h3 class="title reveal">Featured Destinations</h3>
+    <div class="grid" id="featured"></div>
+
+    <h3 class="title reveal" id="places">Find Your Destination</h3>
+    <div class="filters">
+      <input id="search" placeholder="Search e.g. waterfall, temple, Ranchi" oninput="showPlaces()">
+      <select id="month" onchange="showPlaces()">
+        <option value="">Any month</option><option value="0">January</option><option value="1">February</option><option value="2">March</option>
+        <option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option>
+        <option value="7">August</option><option value="8">September</option><option value="9">October</option>
+        <option value="10">November</option><option value="11">December</option>
+      </select>
+      <span>
+        <button class="chip-btn on" onclick="setFilter('', this)">All</button>
+        <button class="chip-btn" onclick="setFilter('Nature', this)">Nature</button>
+        <button class="chip-btn" onclick="setFilter('Religious', this)">Religious</button>
+        <button class="chip-btn" onclick="setFilter('Adventure', this)">Adventure</button>
+        <button class="chip-btn" onclick="setFilter('Culture', this)">Culture</button>
+        <button class="chip-btn" onclick="setFilter('Wildlife', this)">Wildlife</button>
+      </span>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <h3 class="title reveal" id="experiences">Popular Experiences</h3>
+    <div class="grid" id="expGrid"></div>
+
+    <h3 class="title reveal" id="calendar">Upcoming Events and Festivals</h3>
+    <div class="events" id="events"></div>
+
+    <h3 class="title reveal" id="gallery">Gallery</h3>
+    <div class="gallery" id="galleryGrid"></div>
+
+    <h3 class="title reveal" id="about">About Jharkhand</h3>
+    <div class="about">
+      <div class="about-card reveal"><span>01</span><h4>History</h4><p>Jharkhand became a separate state on 15 November 2000, carved out of Bihar. Its name means "land of forests".</p></div>
+      <div class="about-card reveal" id="culture"><span>02</span><h4>Culture and Dance</h4><p>Folk traditions such as Chhau, Jhumar, Paika and Santhali dance are performed at festivals and harvest celebrations.</p></div>
+      <div class="about-card reveal"><span>03</span><h4>Local Tribes</h4><p>Santhal, Munda, Oraon and Ho communities carry forward unique art, music, language and nature worship.</p></div>
+      <div class="about-card reveal"><span>04</span><h4>Wildlife</h4><p>Betla National Park and the Palamau Tiger Reserve shelter elephants, tigers, bison and many bird species.</p></div>
+      <div class="about-card reveal"><span>05</span><h4>Cuisine</h4><p>Try dhuska, litti chokha, thekua and rugra, simple local dishes made from rice, lentils and forest produce.</p></div>
+      <div class="about-card reveal"><span>06</span><h4>Why Tourism Matters</h4><p>Responsible tourism gives villages income, protects forests and keeps traditional art and festivals alive.</p></div>
+    </div>
+
+    <h3 class="title reveal">What Travellers Say</h3>
+    <div class="about">
+      <div class="quote reveal"><p>"The waterfalls were stunning and the village stay felt truly local."</p><b>Aarav S., Delhi</b></div>
+      <div class="quote reveal"><p>"Booking was simple and the eco tips made us more careful travellers."</p><b>Meera K., Kolkata</b></div>
+      <div class="quote reveal"><p>"Betla safari at sunrise was the highlight of our family trip."</p><b>Rohan P., Patna</b></div>
+    </div>
+
+    <h3 class="title reveal">Travel Tips</h3>
+    <div class="about">
+      <div class="tip reveal"><h4>Best Season</h4><p>October to March is comfortable. Waterfalls look best from July to November.</p></div>
+      <div class="tip reveal"><h4>Travel Light</h4><p>Carry a reusable bottle and cloth bag. Avoid single-use plastic.</p></div>
+      <div class="tip reveal"><h4>Hire Local Guides</h4><p>Local guides know the trails and the income stays in the village.</p></div>
+      <div class="tip reveal"><h4>Respect Culture</h4><p>Ask before photographing people and dress modestly at temples.</p></div>
+    </div>
+
+    <h3 class="title reveal" id="contact">Contact Us</h3>
+    <div class="contact">
+      <div class="box reveal">
+        <input id="cName" placeholder="Your name"><input id="cEmail" placeholder="Email"><input id="cPhone" placeholder="Phone">
+        <textarea id="cMsg" placeholder="Your message"></textarea>
+        <button onclick="sendContact()">Send Message</button>
+        <p class="meta" style="margin-top:14px">Sample office: Tourism Office, Kanke Road, Ranchi, Jharkhand 834008<br>Email: info@jharyatra.com | Phone: +91 98765 43210</p>
+        <p style="margin-top:10px"><a class="social">Instagram</a><a class="social">Facebook</a><a class="social">Twitter</a></p>
+      </div>
+      <iframe class="reveal" loading="lazy" title="Map" src="https://maps.google.com/maps?q=Ranchi%20Jharkhand&output=embed"></iframe>
+    </div>
+  </div>
+
+  <!-- Page 2: My Trips -->
+  <div id="trips" class="page hide">
+    <h2>My Trips</h2>
+    <div class="box" id="tripList"></div>
+  </div>
+
+  <!-- Page 3: Admin -->
+  <div id="admin" class="page hide">
+    <h2>Admin Dashboard</h2>
+    <div class="stats" id="adminStats"></div>
+    <div class="box"><h3>Popular Destinations (bookings)</h3><div id="chart1"></div></div>
+    <div class="box"><h3>Visitors by Month</h3><div id="chart2"></div></div>
+    <div class="box">
+      <h3>Add Destination</h3>
+      <input id="aName" placeholder="Name">
+      <div class="two">
+        <select id="aCat"><option>Waterfall</option><option>Wildlife</option><option>Hill</option><option>Heritage</option><option>Culture</option></select>
+        <input id="aDist" placeholder="District">
+        <input id="aBest" placeholder="Best time (e.g. Oct - Mar)">
+        <input id="aImg" placeholder="Image name (e.g. my-place)">
+      </div>
+      <input id="aAct" placeholder="Activities (comma separated)">
+      <input id="aEco" placeholder="Eco tip">
+      <textarea id="aDesc" placeholder="Description"></textarea>
+      <button onclick="addDestination()">Add Destination</button>
+    </div>
+    <div class="box"><h3>Manage Destinations</h3><div id="adminList"></div></div>
+    <div class="box"><h3>All Bookings</h3><div id="bookings"></div></div>
+  </div>
+
+  <!-- Pop-up window -->
+  <div id="overlay" onclick="if(event.target.id==='overlay')closeBox()"><div id="popup"></div></div>
+
+  <!-- Chat widget -->
+  <button id="chatFab" onclick="toggleChat()">Chat</button>
+  <div id="chat" class="hide">
+    <h4><span class="avatar">J</span> Travel Assistant <button class="x" onclick="toggleChat()">X</button></h4>
+    <div id="chatBody">
+      <div class="tabs">
+        <button id="tab1" class="on" onclick="chatTab(1)">Assistant</button>
+        <button id="tab2" onclick="chatTab(2)">Community</button>
+      </div>
+      <div id="panel1">
+        <div class="msgs" id="msgs1"><div class="botrow"><span class="avatar sm">J</span><div class="m bot">Hello. Ask me about places to visit, for example "places in December" or "plan 3 days".</div></div></div>
+        <div class="quick">
+          <button onclick="ask('Places in December')">Places in December</button>
+          <button onclick="ask('Waterfalls')">Waterfalls</button>
+          <button onclick="ask('Plan 3 days')">Plan 3 days</button>
+        </div>
+        <div class="send"><input id="q1" placeholder="Type your question" onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">Send</button></div>
+      </div>
+      <div id="panel2" class="hide">
+        <div class="msgs" id="msgs2"></div>
+        <div class="send"><input id="q2" placeholder="Message other travellers" onkeydown="if(event.key==='Enter')sendCommunity()"><button onclick="sendCommunity()">Send</button></div>
+      </div>
+    </div>
+  </div>
+  <button id="toTop" onclick="scrollTo(0,0)">Top</button>
+
+  <div id="toast"></div>
+  <footer>
+    <div class="foot">
+      <div><h4>JharYatra</h4><p>A smart digital platform to promote eco-cultural tourism in Jharkhand.</p></div>
+      <div><h4>Quick Links</h4><p><a onclick="go('about')">About</a><br><a onclick="go('places')">Destinations</a><br><a onclick="go('gallery')">Gallery</a><br><a onclick="go('contact')">Contact</a><br><a>Privacy Policy</a></p></div>
+      <div><h4>Get in Touch</h4><p>info@jharyatra.com<br>+91 98765 43210<br><a>Instagram</a> | <a>Facebook</a> | <a>Twitter</a></p></div>
+      <div><h4>Newsletter</h4><p>Get travel tips and festival updates.</p><div class="news"><input id="nEmail" placeholder="Your email"><button onclick="subscribe()">Join</button></div></div>
+    </div>
+    <p class="copy">&copy; 2026 JharYatra | INT222 Advanced Web Development | Photos: Wikimedia Commons contributors</p>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
